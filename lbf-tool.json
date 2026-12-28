@@ -1,0 +1,8 @@
+{
+  "name": "LBF Menu",
+  "exe": "lbfmenu",
+  "package": "lbf-menu",
+  "shellextPackage": "",
+  "shellextDll": "",
+  "wingetId": "LBF-Tools.Menu"
+}

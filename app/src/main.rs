@@ -28,21 +28,15 @@ fn common_settings(paths: &AppPaths) -> CommonSettings {
 /// `lbfmenu --list`: tab-separated inventory for scripts and tests.
 fn list(paths: &AppPaths) -> i32 {
     lbf_win::console::attach_parent_console();
-    let parked = paths.data_dir.join("sendto-disabled");
-    for e in inventory::scan(&parked) {
-        println!(
-            "{:?}\t{:?}\t{:?}\t{}\t{}\t{}\t{}\t{}",
-            e.location,
-            e.kind,
-            e.state,
-            if e.user_only { "user" } else { "machine" },
-            e.name,
-            e.key,
-            e.company,
-            e.source
-        );
+    let mut out = String::new();
+    for e in inventory::scan(&inventory::Places::real(&paths.data_dir)) {
+        // One line per entry, whatever is in its texts.
+        let [name, key, company, source] = [&e.name, &e.key, &e.company, &e.source].map(|s| s.replace(['\t', '\r', '\n'], " "));
+        let whose = if e.user_only { "user" } else { "machine" };
+        out += &format!("{:?}\t{:?}\t{:?}\t{whose}\t{name}\t{key}\t{company}\t{source}\n", e.location, e.kind, e.state);
     }
-    0
+    // The reader may be gone already (`lbfmenu --list | more`): no reason to crash.
+    i32::from(std::io::Write::write_all(&mut std::io::stdout(), out.as_bytes()).is_err())
 }
 
 fn main() {

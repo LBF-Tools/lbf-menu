@@ -23,10 +23,11 @@ lbf-i18n = { workspace = true }
 lbf-ui = { workspace = true }
 lbf-text = { workspace = true }
 serde = { workspace = true }
-windows = { workspace = true, features = ["Win32_Foundation", "Win32_UI_Controls", "Win32_UI_WindowsAndMessaging"] }
+toml = "1"
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Registry", "Win32_UI_Controls", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 [build-dependencies]
 lbf-build = { workspace = true }
 
 [dev-dependencies]
-toml = "1"
+windows = { workspace = true, features = ["Win32_Security", "Win32_Security_Authorization"] }

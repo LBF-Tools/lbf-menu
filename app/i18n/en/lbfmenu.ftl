@@ -32,7 +32,9 @@ changed = { $count ->
 }
 undone = All changes made with LBF Menu were undone.
 nothing-selected = Select one or more entries first.
-needs-admin = “{ $name }” was disabled for all users by an administrator. LBF Menu changes only your own account, so it cannot re-enable it.
+needs-admin = These were disabled for all users by an administrator. LBF Menu changes only your own account, so it cannot enable them:
+
+    { $names }
 handler-shared = Note: extensions are disabled everywhere they appear (all files, folders, …).
 confirm-restart = Restart Windows Explorer now? Open Explorer windows will close and the taskbar will reload.
 confirm-undo = Undo every change made with LBF Menu?
@@ -46,4 +48,12 @@ menu-theme-light = Theme: Light
 menu-theme-dark = Theme: Dark
 menu-about = About LBF Menu
 restart-to-apply = Restart LBF Menu to apply this change.
-error-change = Could not change “{ $name }”: { $msg }
+error-change = These could not be changed:
+
+    { $list }
+error-journal = The list of changes (journal.toml) could not be read or saved, so LBF Menu cannot remember more changes: { $msg }
+error-settings = The settings could not be saved: { $msg }
+gone = It no longer exists.
+submenu = (submenu)
+nothing-to-undo = LBF Menu has changed nothing that is not undone already.
+journal-damaged = The list of changes was damaged. LBF Menu kept what could still be read, and a copy as journal.toml.broken. Commands missing from it are still shown as Disabled and can be enabled one by one.

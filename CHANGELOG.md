@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.0 — 2027-01-01
 
 - Inventory of classic context-menu verbs and shell extensions (all files, files and folders, folders, folder background, drives, desktop) and Send To items, with display names, program/DLL and publisher.
 - Per-user, no-admin disable/enable with a persistent journal and “Undo all changes”.

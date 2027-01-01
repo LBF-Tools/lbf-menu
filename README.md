@@ -42,7 +42,17 @@ timing each extension to find what slows the menu down, and custom commands.
 
 Portable: download the zip from [Releases](https://github.com/LBF-Tools/lbf-menu/releases), extract it anywhere and run
 `lbfmenu.exe`. The program is not signed yet, so Windows SmartScreen may warn on first start; `SHA256SUMS` on the release
-page lets you check the download. Before you remove it for good, use **Undo all changes**: Send To items that are switched
-off are kept in its data folder.
+page lets you check the download.
+
+## Uninstall
+
+1. Choose **Undo all changes** first, if you want your context menus as they were: Send To items that are switched off are kept in the data folder.
+2. Close the program and delete the folder you extracted it to.
+3. To delete your settings and data too, delete `%APPDATA%\LBF\menu` and `%LOCALAPPDATA%\LBF\menu`, as far as they exist.
+
+With a file named `portable` next to the program, its data is in the `data` folder there instead. Preferences shared by all LBF
+tools are in `%APPDATA%\LBF\common.toml`.
+
+[Code signing policy](https://github.com/LBF-Tools/.github/blob/main/CODE_SIGNING.md) · [Privacy](https://github.com/LBF-Tools/.github/blob/main/PRIVACY.md)
 
 MIT License.

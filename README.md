@@ -33,7 +33,7 @@ Entries disabled machine-wide by an administrator are shown as *Disabled (system
 |---|---|---|
 | Start → window | ~33 ms | ≤ 50 ms |
 | Idle private memory | ~2.1 MB | ≤ 4 MB |
-| Program size | ~1.0 MB | ≤ 1.5 MB |
+| Program size | ~1.1 MB | ≤ 1.5 MB |
 
 Not listed yet: entries of single file types, “New”, “Open with” and packaged (MSIX) Windows 11 menu entries. Also planned:
 timing each extension to find what slows the menu down, and custom commands.
